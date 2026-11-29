@@ -1,1 +1,0 @@
-https://raw.githubusercontent.com/bennybest7/CCMines/refs/heads/main/ccmines.lua

@@ -1,2 +1,0 @@
-ccmines
-beefetch
