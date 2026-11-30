@@ -1,0 +1,1 @@
+/beeos/bin/beesh.lua
