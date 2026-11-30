@@ -1,2 +1,13 @@
 ccmines
 beefetch
+about
+clear
+cmds
+copy
+del
+go
+list
+mkdir
+move
+reboot
+shutdown
