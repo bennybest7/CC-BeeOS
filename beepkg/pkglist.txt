@@ -11,3 +11,6 @@ mkdir
 move
 reboot
 shutdown
+btext
+download
+beesh
