@@ -1,4 +1,4 @@
---BEEOS BOOTLOADER v1.0.0
+--BEEOS BOOTLOADER v1.0.1
 
 term.setCursorPos(1,1)
 term.setBackgroundColor(colors.black)
@@ -40,7 +40,7 @@ if #disks > 1 then
             if selection == 1 then break
             else
                 term.setTextColor(colors.white)
-                os.run({},disks[selection].."startup.lua")
+                os.run({},"/rom/programs/shell.lua",disks[selection].."startup.lua")
                 os.shutdown()
             end
         end
