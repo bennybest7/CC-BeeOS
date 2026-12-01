@@ -14,3 +14,5 @@ shutdown
 btext
 download
 beesh
+beeos-bootloader
+beepkg
