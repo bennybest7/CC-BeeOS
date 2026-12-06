@@ -15,7 +15,7 @@ BeeOS is designed to be simple, modular, and configurable.
 
 ## Planned Features:
 - Desktop environments.
-- User accounts
+- User accounts.
 
 ## Install:
 - Run: "wget run https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/installer.lua" in CraftOS.
