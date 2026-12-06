@@ -7,14 +7,15 @@ An "operating system" for Computercraft/CC:tweaked.
 BeeOS is designed to be simple, modular, and configurable.  
 
 ## Features:  
+- BeePKG package manager.
 - BeeOS API which is able to replace most of the features from CraftOS' Shell API.
 - Easy configuration with config files.
 - Modular system which allows users to replace components such as the shell.
 - Full suite of programs and command line utilities.
 
 ## Planned Features:
-- BeePKG package manager.
 - Desktop environments.
+- User accounts
 
 ## Install:
 - Run: "wget run https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/installer.lua" in CraftOS.
