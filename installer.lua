@@ -1,121 +1,119 @@
-local version = "v1.0"
-local term_x,term_y = term.getSize()
---Draw first screen:
-term.setTextColor(colors.orange)
-term.setBackgroundColor(colors.black)
-term.clear()
-term.setCursorPos(1,1)
-print("BeeOS legacy installer "..version)
-term.setTextColor(colors.white)
-term.setCursorPos(1,3)
-print("Select an option:")
-print("1: Install BeeOS 23.05")
-print("2: Install BeeOS 23.11")
-print("3: Exit")
-print()
-io.write("Option: ")
-term.setTextColor(colors.orange)
-local option = read()
-term.setTextColor(colors.white)
-
-term.clear()
-term.setCursorPos(1,1)
-
-if option == "1" or option == "2" then
-    io.write("Install BeeOS? [y/N] ")
-    if not read() == "y" then os.reboot() end
-end
-
-
-
-if option == "1" then
-    io.write("Insert a disk into your disk drive.")
-    while true do
-        sleep(1)
-        if fs.exists("/disk/") then break end
-    end
-    print(" Disk found!")
-        
-    
-    downloads = {
-        "about_classic.lua",
-        "backdrop.nfp",
-        "backdrop.txt",
-        "classic_home.lua",
-        "dodgeattack.lua",
-        "shell.lua",
-        "shellcopy.lua",
-        "startup.lua",
-        "winabout.lua",
-        "windowed.lua",
-        "winrun.lua",
-        "winshell.lua",
-        "shellprograms/beehelp.lua",
-        "shellprograms/home.lua",
-        "shellprograms/wind.lua"
-        }
-    dest = "/disk/"
-    os_sel = "BeeOS-23.05"
-elseif option == "2" then
-    io.write("Enter the password you want to use: ")
-    local pass = read()
-    while true do
-        io.write("Confirm password: ")
-        if read() == pass then break
-        else
-            print("Incorrect password.")
-        end
-    end
-    
-    local file = fs.open("/pass.txt","w")
-    file.write(pass)
+function writeConfig(name,content)
+    local file = fs.open("/beeos/cfg/"..name..".cfg","w")
+    file.write(content)
     file.close()
-    
-    downloads = {
-        "files.lua",
-        "logo.nfp",
-        "shell.lua",
-        "startup.lua",
-        "windowed.lua"
-    }
-    dest = "/"
-    os_sel = "BeeOS-23.11"
 end
-if option == "1" or option == "2" then
+
+function getPkgInfo(name,info)
+    local request = http.get("https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/beepkg/packages/"..name.."/"..info..".txt")
+    local file = fs.open("/beeos/tmp/pkginfo.txt","w")
+    file.write(request.readAll())
+    file.close()
+    request.close()
+    local file = fs.open("/beeos/tmp/pkginfo.txt","r")
+    local result = file.readLine()
+    file.close()
+    return result
+end
+
+function getPkg(name)
+    local url = getPkgInfo(name,"url")
+    local save_path = getPkgInfo(name,"savepath")
+    local version = getPkgInfo(name,"version")
+    local request = http.get(url)
+    local file = fs.open(save_path,"w")
+    local file_content = request.readAll()
+
+    file.write(file_content)
+    file.close()
+    request.close()
+    local file = fs.open("/beeos/beepkg/versions/"..name..".txt","w")
+    file.write(version)
+    file.close()
+end
+
+
+io.write("Install BeeOS? [y/N] ")
+local continue = false
+local installer_version = "1.0.0"
+if read() == "y" then
+    continue = true
+end
+
+local packages = {
+    "about","beeos-bootloader","beepkg","beesh",
+    "clear","cmds","copy","del","go","list","mkdir",
+    "move","reboot","shutdown"
+}
+
+
+if continue then
     term.clear()
+    local term_x,term_y = term.getSize()
     term.setCursorPos(1,1)
-    for i = 1,#downloads do
-        --Draw current download:
-        term.setCursorPos(1,i)
-        term.setBackgroundColor(colors.black)
-        term.setTextColor(colors.white)
-        write("Downloading "..downloads[i].."...")
-        --Draw progress bar:
-        term.setCursorPos(1,term_y)
-        term.setBackgroundColor(colors.black)
-        term.setTextColor(colors.orange)
-        write(math.floor(i/#downloads*100).."%")
-    
-        
-        paintutils.drawLine(5,term_y,term_x,term_y,colors.gray)
-        local progress_x = math.floor(i/#downloads*term_x)
-        paintutils.drawLine(5,term_y,progress_x,term_y,colors.orange)
-        --Download file:
-        local request = http.get("https://raw.githubusercontent.com/bennybest7/CC-BeeOS-Legacy/refs/heads/main/"..os_sel.."/"..downloads[i])
-        local file = request.readAll()
-        local file_write = fs.open(dest..downloads[i],"w")
-        file_write.write(file)
-        request.close()
-        file_write.close()
-    end
-    
-    term.setCursorPos(1,#downloads+1)
     term.setTextColor(colors.orange)
     term.setBackgroundColor(colors.black)
-    print("Done! Rebooting...")
-    sleep(2)
-    os.reboot()
+    print("BeeOS installer v"..installer_version)
+    --Basic setup
+    local text_x = math.floor((term_x-23)/2)
+    term.setCursorPos(text_x,3)
+    print("Creating directories...")
+    fs.makeDir("/beeos/")
+    fs.makeDir("/beeos/bin/")
+    fs.makeDir("/beeos/tmp/")
+    fs.makeDir("/beeos/cfg/")
+    fs.makeDir("/beeos/beepkg/")
+    fs.makeDir("/beeos/beepkg/versions/")
+    term.setCursorPos(text_x,4)
+    print("   Writing configs...")
+    writeConfig("shell","/beeos/bin/beesh.lua")
+    writeConfig("label","beeos")
+    writeConfig("autostart","")
+    term.setCursorPos(text_x,5)
+    print(" Downloading kernel...")
+    local request = http.get("https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/beeos.lua")
+    local file = fs.open("/beeos/beeos.lua","w")
+    file.write(request.readAll())
+    request.close()
+    file.close()
+    paintutils.drawFilledBox(1,3,term_x,5,colors.black)
     
-end
+    --Install packages
+    term.setCursorPos(14,3)
+    print("Downloading packages...")
+    term.setTextColor(colors.white)
+    
+    for i = 1,#packages do
+        paintutils.drawLine(1,5,term_x,5,colors.black)
+        --Draw text
+        term.setCursorPos(math.floor((term_x-#packages[i])/2),5)
+        print(packages[i])
         
-
+        --Draw progress bar
+        term.setCursorPos(2,7)
+        for i = 1,term_x-2 do
+            io.write(".")
+        end
+        local progress = i/#packages*(term_x-2)
+        paintutils.drawLine(2,7,progress+1,7,colors.orange)
+        term.setBackgroundColor(colors.black)
+        
+        --Install package
+        getPkg(packages[i])
+    end
+    
+    term.setTextColor(colors.orange)
+    term.clear()
+    term.setCursorPos(1,1)
+    print("Installation complete!")
+    term.setTextColor(colors.white)
+    print("BeeOS has been installed on your system.")
+    print("Install additional packages with BeePKG.")
+    print("Visit the wiki for more information.")
+    print()
+    print("Press any key to reboot.")
+    os.pullEvent("key")
+    os.reboot()
+end        
+    
+    
