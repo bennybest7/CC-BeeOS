@@ -16,3 +16,4 @@ download
 beesh
 beeos-bootloader
 beepkg
+pwmanager
