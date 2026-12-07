@@ -95,8 +95,10 @@ function draw()
         term.setCursorPos(size_x-20,5)
         print("I - Insert line.     ")
         term.setCursorPos(size_x-20,6)
-        print("btext v1.0.          ")
+        print("D - Delete line.     ")
         term.setCursorPos(size_x-20,7)
+        print("btext v1.1.          ")
+        term.setCursorPos(size_x-20,8)
         print("Made by Bennybest7.  ")
         
     else
@@ -163,6 +165,8 @@ while can_continue do
         elseif key == keys.i then
             table.insert(document,selection+scroll-1,"")
 
+        elseif key == keys.d then
+            table.remove(document,selection+scroll-1)
         elseif key == keys.r then
             local file = fs.open("/beeos/tmp/btext-temp.lua","w")
             for i = 1,#document do
@@ -196,5 +200,10 @@ while can_continue do
         term.setCursorPos(4,selection)
         document[selection+scroll-1] = read(nil,nil,nil,document[selection+scroll-1])
         mode = "select"
+        selection = selection + 1
+        if selection > 15 then
+            scroll = scroll + 1
+            selection = selection - 1
+        end
     end
 end
