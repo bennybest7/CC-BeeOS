@@ -17,3 +17,4 @@ beesh
 beeos-bootloader
 beepkg
 pwmanager
+time
