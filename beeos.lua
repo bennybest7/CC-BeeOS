@@ -2,9 +2,9 @@
 
 function getVersion(compare)
     if compare then
-        return 1
+        return 2
     else
-        return "1.0.0"
+        return "1.1.0"
     end
 end
 
@@ -67,6 +67,9 @@ function downloadFile(url,dir)
 end
 
 
+
+
+
 --BeeFS
 function getDir()
     local file = fs.open("/beeos/tmp/dir","r")
@@ -113,5 +116,25 @@ function resolve(dir)
     return new_dir
 end
 
+function readFile(path,line)
+    local file = fs.open(path,"r")
+    local output
+    if line then
+        output = file.readLine()
+    else
+        output = file.readAll()
+    end
+    file.close()
+    return output
+end
 
-
+function writeFile(text,path,append)
+    local file
+    if append then
+        file = fs.open(path,"a")
+    else
+        file = fs.open(path,"w")
+    end
+    file.write(text)
+    file.close()
+end
