@@ -18,3 +18,4 @@ beeos-bootloader
 beepkg
 pwmanager
 time
+kernelupdate
