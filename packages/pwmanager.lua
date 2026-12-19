@@ -28,9 +28,12 @@ elseif args == "setup" and fs.exists("/beeos/cfg/pw.cfg") then
 else
     if fs.exists("/beeos/cfg/pw.cfg") then
         local password = readConfig("pw.cfg")
+        local oldPullEvent = os.pullEvent
+        os.pullEvent = os.pullEventRaw
         while true do
             io.write("Enter password: ")
             if read("*") == password then
+                os.pullEvent = oldPullEvent
                 break
             else
                 print("Wrong password, try again.")
