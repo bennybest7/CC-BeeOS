@@ -9,8 +9,20 @@ if args == nil then
 end
 local dir = resolve(args)
 local files = fs.list(dir)
+local term_x,term_y = term.getSize()
+local max_x
+if term_x > 27 then
+    max_x = 20
+else
+    max_x = term_x-8
+end
+
+
 term.setTextColor(colors.orange)
-print("Name:          Type:")
+io.write("Name:")
+local cur_x,cur_y = term.getCursorPos()
+term.setCursorPos(max_x,cur_y)
+print("Type:")
 term.setTextColor(colors.white)
 
 for i = 1,#files do
@@ -40,7 +52,7 @@ for i = 1,#files do
     
     term.setTextColor(colors.white)
     cur_x,cur_y = term.getCursorPos()
-    term.setCursorPos(16,cur_y-1)
+    term.setCursorPos(max_x,cur_y-1)
     print(filetype)
 end
 
