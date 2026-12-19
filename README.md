@@ -18,4 +18,9 @@ BeeOS is designed to be simple, modular, and configurable.
 - User accounts.
 
 ## Install:
-- Run: "wget run https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/installer.lua" in CraftOS.
+- Run: `wget run https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/installer.lua` in CraftOS.
+
+## Notes:
+- If you want your program to be added to the BeePKG repo, please submit an issue on GitHub.
+- While the original Computercraft mod does work with BeeOS, CC:Tweaked is recommended.
+- No AI was used while developing BeeOS.
