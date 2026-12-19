@@ -1,4 +1,4 @@
---BEEOS BOOTLOADER v1.1.0
+--BEEOS BOOTLOADER v1.1.1
 
 term.setCursorPos(1,1)
 term.setBackgroundColor(colors.black)
@@ -52,10 +52,12 @@ term.clear()
 term.setTextColor(colors.orange)
 print("BeeOS v"..getVersion(false))
 term.setTextColor(colors.white)
-if readConfig("verboseboot.cfg") == "false" then
-    verbose_boot = false
-else
-    verbose_boot = true
+if fs.exists("/beeos/cfg/verboseboot.cfg") then
+    if readConfig("verboseboot.cfg") == "false" then
+        verbose_boot = false
+    else
+        verbose_boot = true
+    end
 end
 
 
