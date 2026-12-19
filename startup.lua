@@ -1,4 +1,4 @@
---BEEOS BOOTLOADER v1.0.1
+--BEEOS BOOTLOADER v1.1.0
 
 term.setCursorPos(1,1)
 term.setBackgroundColor(colors.black)
@@ -52,15 +52,46 @@ term.clear()
 term.setTextColor(colors.orange)
 print("BeeOS v"..getVersion(false))
 term.setTextColor(colors.white)
+if readConfig("verboseboot.cfg") == "false" then
+    verbose_boot = false
+else
+    verbose_boot = true
+end
 
-print(" // Clearing /beeos/tmp...")
+
+if verbose_boot then
+    print(" // Checking configs...")
+end
+
+if not fs.exists("/beeos/cfg/autostart.cfg") then
+    writeFile("","/beeos/cfg/autostart.cfg")
+end
+if not fs.exists("/beeos/cfg/label.cfg") then
+    writeFile("beeos","/beeos/cfg/label.cfg")
+end
+if not fs.exists("/beeos/cfg/verboseboot.cfg") then
+    writeFile("true","/beeos/cfg/verboseboot.cfg")
+end
+
+if verbose_boot then
+    print(" // Clearing /beeos/tmp...")
+end
+
 fs.delete("/beeos/tmp/")
 fs.makeDir("/beeos/tmp/")
 
-print(" // Setting directory...")
+if verbose_boot then
+    print(" // Setting directory...")
+end
+
 local file = fs.open("/beeos/tmp/dir","w")
 file.write("/")
 file.close()
+
+if verbose_boot then
+    print(" // Setting label...")
+end
+os.setComputerLabel(readConfig("label.cfg"))
 
 print(" // Running autostart commands...")
 local file = fs.open("/beeos/cfg/autostart.cfg","r")
