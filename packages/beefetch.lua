@@ -1,34 +1,35 @@
-beeos = dofile("/beeos/beeos.lua")
+local beeos = dofile("/beeos/beeos.lua")
+term.setBackgroundColor(colors.black)
 
-local start_x,start_y = term.getCursorPos()
+function line(color,text1,text2)
+    term.setTextColor(color)
+    io.write(text1)
+    term.setTextColor(colors.white)
+    print(text2)
+end
+
+--Collect information
+local label
+if os.getComputerLabel() then
+    label = os.getComputerLabel()
+else
+    label = "N/A"
+end
+local term_x,term_y = term.getSize()
 local storage = math.floor((fs.getCapacity("/")-fs.getFreeSpace("/"))/1000).."/"..math.floor(fs.getCapacity("/")/1000).." kB"
-local disp_x,disp_y = term.getSize()
-local shell_cfg = readConfig("shell.cfg")
+local display = term_x.."x"..term_y
+
 if term.isColor() then
-    display = disp_x.."x"..disp_y.." (color)"
+    display = display.." (color)"
 else
-    display = disp_x.."x"..disp_y.." (grayscale)"
+    display = display.." (grayscale)"
 end
-term.setTextColor(colors.white)
-print("             OS: BeeOS v"..getVersion(false))
-if os.getComputerLabel() == nil then
-else
-    print("             Label:",os.getComputerLabel())
-end
-print("             ID:",os.getComputerID())
-print("             Shell: "..shell_cfg)
-print("             Desktop:")
-print("             Storage: "..storage)
-print("             Display: "..display)
 
-term.setCursorPos(start_x,start_y)
-term.setTextColor(colors.lightBlue)
-print("  %%% ###")
-print(" %%%%%####")
-print(" %%%%%####")
-term.setTextColor(colors.orange)
-print(" @ @@ @@ @")
-print("@@ @@ @@ @@")
-print("@@ @@ @@ @@")
-print(" @_@@_@@_@")
-
+--Display information
+line(colors.lightBlue,"  %%% ###  ","  OS: BeeOS v"..getVersion())
+line(colors.lightBlue," %%%%%#### ","  Label: "..label)
+line(colors.lightBlue," %%%%%#### ","  ID: "..os.getComputerID())
+line(colors.orange," @ @@ @@ @ ","  Shell: "..readConfig("shell.cfg"))
+line(colors.orange,"@@ @@ @@ @@","  Storage: "..storage)
+line(colors.orange,"@@ @@ @@ @@","  Display: "..display)
+line(colors.orange," @_@@_@@_@ ","")
