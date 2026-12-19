@@ -1,6 +1,6 @@
 local beeos = dofile("/beeos/beeos.lua")
 local args = {...}
-local version = "1.0.0"
+local version = "1.0.1"
 term.setTextColor(colors.white)
 term.setBackgroundColor(colors.black)
 function getPkgList()
@@ -59,7 +59,7 @@ elseif args[1] == "list" then
         end
         pkglist = pkglist2
     end
-    textutils.tabulate(pkglist)
+    textutils.pagedTabulate(pkglist)
 elseif args[1] == "install" then
     if args[2] then
         getPkgList()
