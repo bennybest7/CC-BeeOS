@@ -35,21 +35,84 @@ end
 
 io.write("Install BeeOS? [y/N] ")
 local continue = false
-local installer_version = "1.0.0"
+local installer_version = "1.1.0"
 if read() == "y" then
     continue = true
 end
 
-local packages = {
-    "about","beeos-bootloader","beepkg","beesh",
-    "clear","cmds","copy","del","go","list","mkdir",
-    "move","reboot","shutdown"
-}
+if continue then
+    term.setBackgroundColor(colors.black)
+    term.clear()
+    selection = 2
+    while true do
+        --Print selection UI
+        term.setTextColor(colors.orange)
+        term.setCursorPos(1,1)
+        print("Select packages")
+        term.setTextColor(colors.white)
+        print("")
+        print("Choose a selection of packages to install:")
+        term.setCursorPos(1,4)
+        print("    Minimal")
+        print("    Basic")
+        print("    Full")
+        term.setCursorPos(2,selection+3)
+        term.setTextColor(colors.orange)
+        print("->")
+        
+        --Print info
+        term.setTextColor(colors.gray)
+        term.setCursorPos(1,8)
+        print("Minimal: only includes basic tools to get BeeOS running.")
+        print("Basic: includes extra packages, such as a text editor. Recommended for most users.")
+        print("Full: installs all available packages.")
+        
+        
+        local event,key = os.pullEvent("key")
+        if key == keys.up and selection > 1 then
+            selection = selection - 1
+        elseif key == keys.down and selection < 3 then
+            selection = selection + 1
+        elseif key == keys.enter then
+            
+            break
+        end
+    end
+end
 
+if selection == 1 then
+    packages = {
+        "about","beeos-bootloader","beepkg","beesh",
+        "clear","cmds","copy","del","go","list","mkdir",
+        "move","reboot","shutdown"
+    }
+elseif selection == 2 then
+    packages = {
+        "about","beeos-bootloader","beepkg","beesh",
+        "btext","clear","cmds","copy","del","download",
+        "go","kernelupdate","list","mkdir","move","reboot",
+        "shutdown"
+        
+    }
+elseif selection == 3 then
+    local request = http.get("https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/beepkg/pkglist.txt")
+    packages = {}
+    while true do
+        local line = request.readLine()
+        if line then
+            table.insert(packages,line)
+        else break end
+    end
+end
 
 if continue then
     term.clear()
     local term_x,term_y = term.getSize()
+
+    
+    
+    
+    --Stuff
     term.setCursorPos(1,1)
     term.setTextColor(colors.orange)
     term.setBackgroundColor(colors.black)
