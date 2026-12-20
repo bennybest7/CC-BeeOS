@@ -35,7 +35,7 @@ end
 
 io.write("Install BeeOS? [y/N] ")
 local continue = false
-local installer_version = "1.1.0"
+local installer_version = "1.1.1"
 if read() == "y" then
     continue = true
 end
@@ -132,6 +132,7 @@ if continue then
     writeConfig("shell","/beeos/bin/beesh.lua")
     writeConfig("label","beeos")
     writeConfig("autostart","")
+    writeConfig("verboseboot","false")
     term.setCursorPos(text_x,5)
     print(" Downloading kernel...")
     local request = http.get("https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/beeos.lua")
@@ -143,7 +144,7 @@ if continue then
     
     --Install packages
     term.setCursorPos(14,3)
-    print("Downloading packages...")
+    write("Downloading packages...")
     term.setTextColor(colors.white)
     
     for i = 1,#packages do
