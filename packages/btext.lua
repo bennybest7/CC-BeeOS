@@ -54,16 +54,18 @@ function draw()
     for i = 1,size_y do
         term.setCursorPos(1,i)
         if selection == i then
-            term.setBackgroundColor(colors.gray)
+            term.setBackgroundColor(colors.white)
+            term.setTextColor(colors.black)
         else
-            term.setBackgroundColor(colors.black)
+            term.setBackgroundColor(colors.gray)
+            term.setTextColor(colors.lightGray)
         end
         io.write("   ")
         term.setCursorPos(1,i)
         io.write(i+scroll-1)
         
         paintutils.drawLine(4,i,size_x,i,colors.black)
-        
+        term.setTextColor(colors.white)
         term.setCursorPos(4,i)
         --local text_field = window.create(term.current(),4,i,size_x-4,1)
         --local old_term = term.redirect(text_field)
@@ -97,7 +99,7 @@ function draw()
         term.setCursorPos(size_x-20,6)
         print("D - Delete line.     ")
         term.setCursorPos(size_x-20,7)
-        print("btext v1.1.          ")
+        print("btext v1.2.          ")
         term.setCursorPos(size_x-20,8)
         print("Made by Bennybest7.  ")
         
@@ -128,7 +130,7 @@ while can_continue do
             end
         elseif key == keys.down then
             selection = selection + 1
-            if selection > 15 then
+            if selection > size_y-4 then
                 scroll = scroll + 1
                 selection = selection - 1
             end
@@ -177,11 +179,11 @@ while can_continue do
         
             term.setBackgroundColor(colors.black)
             term.clear()
-            paintutils.drawLine(1,1,size_x,1,colors.gray)
+            paintutils.drawLine(1,size_y,size_x,size_y,colors.gray)
             term.setTextColor(colors.white)
-            term.setCursorPos(1,1)
-            print("btext - testing program...")
-            local prog_window = window.create(term.current(),1,2,size_x,size_y-1)
+            term.setCursorPos(1,size_y)
+            io.write("btext - testing program...")
+            local prog_window = window.create(term.current(),1,1,size_x,size_y-1)
             local old_term = term.redirect(prog_window)
             os.run({},"/beeos/tmp/btext-temp.lua")
             term.setBackgroundColor(colors.black)
