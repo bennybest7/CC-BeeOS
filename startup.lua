@@ -1,4 +1,4 @@
---BEEOS BOOTLOADER v1.1.1
+--BEEOS BOOTLOADER v1.2.0
 
 term.setCursorPos(1,1)
 term.setBackgroundColor(colors.black)
@@ -60,6 +60,35 @@ if fs.exists("/beeos/cfg/verboseboot.cfg") then
     end
 end
 
+if verbose_boot then
+    print(" // Checking version...")
+end
+local target_ver = 2
+if getVersion(true) < target_ver then
+    print("BeeOS bootloader requires a newer BeeOS kernel.")
+    print("Not updating the kernel can result in BeeOS failing to boot.")
+    io.write("Update kernel? [Y/n] ")
+    if read() == "n" then
+    else
+        print(" // Downloading new kernel...")
+        local request = http.get("https://raw.githubusercontent.com/bennybest7/CC-BeeOS/refs/heads/main/beeos.lua")
+        print(" // Replacing old kernel...")
+        fs.delete("/beeos/beeos.lua")
+        local file = fs.open("/beeos/beeos.lua","w")
+        file.write(request.readAll())
+        file.close()
+        request.close()
+        io.write("Update complete, rebooting in 3 seconds")
+        for i = 1,3 do
+            io.write(".")
+            sleep(1)
+        end
+        os.reboot()
+    end
+end
+
+
+
 
 if verbose_boot then
     print(" // Checking configs...")
@@ -72,7 +101,7 @@ if not fs.exists("/beeos/cfg/label.cfg") then
     writeFile("beeos","/beeos/cfg/label.cfg")
 end
 if not fs.exists("/beeos/cfg/verboseboot.cfg") then
-    writeFile("true","/beeos/cfg/verboseboot.cfg")
+    writeFile("false","/beeos/cfg/verboseboot.cfg")
 end
 
 if verbose_boot then
